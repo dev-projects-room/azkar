@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e6">
+<title>مهامنا سوا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e6;
+  --paper-2:#fbf7ee;
+  --card:#fffdf7;
+  --ink:#26332c;
+  --ink-2:#44554b;
+  --mute:#7d8a80;
+  --green:#2e4a3f;
+  --green-2:#3c5b4d;
+  --green-soft:#e9efe6;
+  --green-line:#cfdcd2;
+  --gold:#a98a55;
+  --gold-soft:#f3e9d5;
+  --line:#e7ddca;
+  --clay:#96604e;
+  --clay-soft:#f4e7e0;
+  --ui:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,"Segoe UI",system-ui,sans-serif;
+  --serif:"Amiri","Noto Naskh Arabic","Scheherazade New",Georgia,serif;
+  --r-lg:22px;
+  --r-md:16px;
+  --r-sm:12px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--ui);font-size:15px;line-height:1.75;
+  color:var(--ink);background-color:var(--paper);
+  background-image:radial-gradient(1100px 520px at 50% -220px,#fdfaf2 0%,rgba(253,250,242,0) 72%);
+  background-repeat:no-repeat;background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35;margin:0}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:6;background:rgba(251,247,238,.93);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.top-in{max-width:900px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.mark{width:22px;height:22px;color:var(--gold);flex:none}
+.brand b{font-family:var(--serif);font-weight:700;font-size:1.32rem;letter-spacing:.2px;color:var(--green);white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:8px;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:.76rem;font-weight:500;background:var(--green-soft);color:var(--green-2);border:1px solid transparent;white-space:nowrap}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green-2);flex:none}
+.pill.warn{background:var(--gold-soft);color:#7d6329}
+.pill.warn .dot{background:var(--gold)}
+.pill.bad{background:var(--clay-soft);color:var(--clay)}
+.pill.bad .dot{background:var(--clay)}
+.pill.local{background:#efe9dc;color:#6d6552}
+.pill.local .dot{background:#9b9280}
+.devbtn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);
+  color:var(--ink-2);border-radius:999px;padding:5px 12px;font-size:.8rem;cursor:pointer;transition:background .2s,border-color .2s}
+.devbtn:hover{background:var(--paper-2);border-color:var(--gold)}
+.devbtn .who{font-weight:600;color:var(--green)}
+
+/* ---------- banner ---------- */
+.banner{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+  padding:10px 16px;font-size:.85rem;background:var(--gold-soft);color:#6f5723;border-bottom:1px solid #e8d9b6}
+.banner.bad{background:var(--clay-soft);color:var(--clay);border-bottom-color:#e3cec5}
+.banner.calm{background:#efe9dc;color:#5f5a4b;border-bottom-color:#e2dac6}
+.banner button{background:rgba(255,255,255,.6);border:1px solid currentColor;color:inherit;
+  border-radius:999px;padding:2px 12px;font-size:.8rem;cursor:pointer}
+
+/* ---------- tabs ---------- */
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 56px}
+.tabs{display:flex;gap:4px;padding:5px;margin:16px 0 4px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 1px 0 rgba(46,74,63,.03)}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mute);font-size:.9rem;font-weight:500;
+  padding:9px 4px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s;white-space:nowrap}
+.tabs button.active{background:var(--green);color:#f8f4e9;box-shadow:0 2px 8px -4px rgba(46,74,63,.6)}
+
+/* ---------- section titles ---------- */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 12px}
+.sec-head h2{font-size:1.22rem;color:var(--green)}
+.sec-head .date{font-family:var(--ui);font-size:.82rem;color:var(--mute);font-weight:400}
+.view{display:none}
+.view.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- board ---------- */
+.board{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.player{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:14px 14px 12px;box-shadow:0 1px 2px rgba(46,74,63,.03)}
+.player.me{border-color:var(--green-line);background:linear-gradient(180deg,#fffdf7,#fbfdf9)}
+.pname{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:26px;font-size:.95rem;font-weight:600;color:var(--ink)}
+.pname .you{font-size:.68rem;font-weight:500;color:var(--green-2);background:var(--green-soft);
+  border-radius:999px;padding:1px 8px}
+.pname .lead{font-size:.66rem;font-weight:500;color:#7d6329;background:var(--gold-soft);
+  border-radius:999px;padding:1px 8px}
+.pcount{display:flex;align-items:baseline;gap:4px;margin:6px 0 8px;font-family:var(--serif)}
+.pcount b{font-size:1.9rem;line-height:1;color:var(--green)}
+.pcount span{font-size:.95rem;color:var(--mute)}
+.bar{height:6px;border-radius:999px;background:var(--green-soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green-2),var(--green));
+  transition:width .45s cubic-bezier(.4,0,.2,1)}
+.pstats{display:grid;gap:2px;margin-top:10px;font-size:.74rem;color:var(--mute)}
+.pstats .ps{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.pstats em{font-style:normal;color:var(--mute)}
+.pstats svg{width:12px;height:12px;flex:none;opacity:.9}
+.pstats b{color:var(--ink-2);font-weight:600;margin-inline-start:auto}
+.pstats .i-streak{color:#a8752f}.pstats .i-week{color:var(--gold)}.pstats .i-total{color:var(--green-2)}
+
+/* ---------- cheer ---------- */
+.cheer{position:relative;margin:14px 0 4px;padding:13px 16px 13px 18px;border-radius:var(--r-md);
+  background:var(--green-soft);color:#33503f;font-family:var(--serif);font-size:1.02rem;line-height:1.7}
+.cheer::before{content:"";position:absolute;inset-inline-start:0;top:12px;bottom:12px;width:3px;
+  border-radius:3px;background:linear-gradient(180deg,var(--gold),#d8c08a)}
+.cheer.empty{background:var(--paper-2);color:var(--mute);font-family:var(--ui);font-size:.9rem}
+
+/* ---------- task rows ---------- */
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.task{display:flex;flex-direction:column;gap:11px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:13px 15px;transition:border-color .25s,background .25s}
+.task.both{background:linear-gradient(180deg,#fbfdf8,#f6fbf7);border-color:#d5e5d8}
+.tinfo{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.ttitle{font-size:.98rem;font-weight:500;color:var(--ink)}
+.ttag{font-size:.72rem;color:var(--mute);background:var(--paper-2);border:1px solid var(--line);
+  border-radius:999px;padding:0 8px;white-space:nowrap}
+.ttag.late{color:var(--clay);background:var(--clay-soft);border-color:#e8d5cc}
+.ttag.done{color:var(--green-2);background:var(--green-soft);border-color:var(--green-line)}
+.checks{display:flex;gap:8px}
+.chk{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--line);background:var(--paper-2);color:var(--mute);
+  border-radius:var(--r-sm);padding:9px 8px;font-size:.86rem;font-weight:500;cursor:default;
+  transition:background .2s,color .2s,border-color .2s,transform .12s}
+.chk .box{width:15px;height:15px;flex:none;border:1.5px solid currentColor;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.6rem;line-height:1;opacity:.45}
+.chk.mine{cursor:pointer;color:var(--ink-2);border-color:var(--green-line);background:#fdfcf6}
+.chk.mine:hover{background:var(--green-soft)}
+.chk.mine:active{transform:scale(.985)}
+.chk.on{background:var(--green-soft);border-color:#c3d6c8;color:var(--green)}
+.chk.on .box{opacity:1;border-color:var(--gold);color:var(--gold);font-weight:700}
+.chk.mine.on{background:var(--green-soft)}
+.chk.on:hover{background:#e0ebdf}
+.chk[disabled]{opacity:.72}
+.chk[disabled].on{opacity:.9}
+.empty{color:var(--mute);text-align:center;padding:26px 12px;font-size:.92rem;
+  border:1px dashed var(--line);border-radius:var(--r-md);background:rgba(255,253,247,.5)}
+
+/* ---------- scoring note ---------- */
+.note{display:flex;gap:8px;align-items:flex-start;margin:16px 2px 0;font-size:.76rem;
+  color:var(--mute);line-height:1.7}
+.note .ico{flex:none;color:var(--gold);font-size:.9rem;line-height:1.5}
+
+/* ---------- form ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px}
+.form label{display:block;font-size:.88rem;color:var(--ink-2);margin-bottom:14px}
+.form label:last-of-type{margin-bottom:0}
+.form input[type=text],.form input[type=number],.form input[type=date],.form input:not([type]){
+  width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:var(--paper-2);color:var(--ink);font-family:inherit;font-size:.95rem;transition:border-color .2s,box-shadow .2s}
+.form input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(169,138,85,.14)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 16px}
+.types label{position:relative;margin:0;cursor:pointer}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types span{display:block;text-align:center;padding:9px 4px;border:1px solid var(--line);
+  border-radius:var(--r-sm);background:var(--paper-2);font-size:.85rem;color:var(--mute);transition:.2s}
+.types input:checked+span{background:var(--green-soft);border-color:var(--green-line);color:var(--green);font-weight:600}
+.types input:disabled+span{opacity:.6;cursor:not-allowed}
+.types input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row label{flex:1 1 84px;min-width:0;margin-bottom:0}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+
+/* ---------- buttons ---------- */
+.btn{background:var(--green);color:#f9f5ea;border:1px solid var(--green);border-radius:var(--r-sm);
+  padding:11px 22px;font-size:.92rem;font-weight:500;cursor:pointer;transition:filter .2s,background .2s,transform .12s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;color:var(--green);border-color:var(--green-line)}
+.btn.ghost:hover{background:var(--green-soft)}
+.btn.soft{background:var(--green-soft);color:var(--green-2);border-color:var(--green-line)}
+.btn.clay{background:var(--clay-soft);color:var(--clay);border-color:#e3cec5}
+.btn.sm{padding:6px 14px;font-size:.82rem;border-radius:10px}
+.btn.wide{display:block;width:100%}
+
+/* ---------- manage cards ---------- */
+.tcard{margin-bottom:9px;padding:14px 16px}
+.tcard .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.tcard .head>div:first-child{flex:1 1 0;min-width:0}
+.tcard .name{font-size:.98rem;font-weight:600;color:var(--ink)}
+.tcard .sub{color:var(--mute);font-size:.83rem;margin:6px 0 10px;line-height:1.65}
+.tcard .tools{display:flex;gap:6px}
+
+/* ---------- history ---------- */
+.hgroup{margin-bottom:20px}
+.hgroup h3{font-size:1rem;color:var(--green);margin:0 0 9px;display:flex;align-items:baseline;gap:8px}
+.hgroup h3 .d{font-family:var(--ui);font-size:.76rem;color:var(--mute);font-weight:400}
+.hitem{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:9px 13px;margin-bottom:6px;font-size:.9rem}
+.hitem .lbl{color:var(--ink-2);min-width:0}
+.hitem .marks{display:flex;gap:8px;font-size:.78rem;color:var(--mute)}
+.hitem .marks .on{color:var(--green-2);font-weight:600}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(38,51,44,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:390px;background:var(--card);border:1px solid var(--line);
+  border-radius:26px;padding:26px 22px 20px;box-shadow:0 24px 60px -28px rgba(38,51,44,.55);
+  animation:pop .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.sheet h3{font-size:1.18rem;color:var(--green);text-align:center}
+.sheet p{font-size:.88rem;color:var(--mute);text-align:center;line-height:1.75;margin:10px 0 18px}
+.sheet .fine{font-size:.76rem;color:var(--mute);margin:14px 0 0;line-height:1.7}
+.sheet .who-btn{margin-bottom:9px}
+.orn{display:block;width:34px;height:34px;margin:0 auto 10px;color:var(--gold);opacity:.85}
+.devline{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:9px 13px;font-size:.85rem;margin-bottom:8px}
+.devline b{color:var(--green);font-weight:600}
+.devcounts{display:flex;gap:8px;margin:0 0 6px;font-size:.78rem;color:var(--mute);justify-content:center}
+.devcounts span{background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.holdwrap{margin:14px 0 0}
+.holdbtn{width:100%;position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.holdbar{height:3px;border-radius:999px;background:var(--clay-soft);margin-top:7px;overflow:hidden}
+.holdbar i{display:block;height:100%;width:0;background:var(--clay);border-radius:999px}
+.modal .btn.wide{margin-bottom:8px}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:0 auto;width:max-content;max-width:calc(100% - 32px);
+  background:var(--green);color:#f8f4e9;padding:11px 20px;border-radius:999px;font-size:.87rem;
+  box-shadow:0 14px 34px -16px rgba(38,51,44,.7);z-index:50;text-align:center;
+  animation:rise .3s cubic-bezier(.2,.8,.3,1)}
+.toast[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- desktop ---------- */
+@media(min-width:560px){
+  body{font-size:15.5px}
+  .pstats{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .pstats b{margin-inline-start:0}
+  .task{flex-direction:row;align-items:center;justify-content:space-between;padding:14px 18px}
+  .checks{flex:none;min-width:230px}
+  .chk{padding:8px 14px}
+  .pcount b{font-size:2.1rem}
+}
+@media(min-width:860px){
+  .board{gap:14px}
+  .player{padding:18px 20px 16px}
+  .sec-head{margin-top:30px}
+  .pstats{font-size:.8rem;gap:14px}
+  main .card,.tcard{padding:20px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="banner" class="banner" hidden></div>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M16.2 2.6a9.6 9.6 0 1 0 4.6 15.1A9.9 9.9 0 0 1 16.2 2.6Z" fill="currentColor"/>
+        <path d="M19.4 4.2l.55 1.4 1.45.5-1.45.55-.55 1.4-.55-1.4-1.45-.55 1.45-.5z" fill="currentColor" opacity=".85"/>
+      </svg>
+      <b>مهامنا سوا</b>
+    </div>
+    <div class="top-right">
+      <span id="status" class="pill local"><span class="dot"></span><span id="statusText">وضع محلي</span></span>
+      <button id="devBtn" class="devbtn" type="button">
+        <span>الجهاز</span><span id="devWho" class="who">—</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs">
+    <button data-view="today" class="active" type="button">مهام اليوم</button>
+    <button data-view="manage" type="button">الخطط والمهام</button>
+    <button data-view="history" type="button">الإنجازات</button>
+  </nav>
+
+  <main>
+    <section id="view-today" class="view active">
+      <div class="sec-head">
+        <h2>مهام اليوم</h2>
+        <span id="todayDate" class="date"></span>
+      </div>
+      <div id="board" class="board"></div>
+      <p id="cheer" class="cheer"></p>
+      <ul id="todayList" class="list"></ul>
+      <div class="note">
+        <span class="ico">✦</span>
+        <span id="scoreNote"></span>
+      </div>
+    </section>
+
+    <section id="view-manage" class="view">
+      <div class="sec-head"><h2 id="formTitle">إضافة مهمة جديدة</h2></div>
+      <form id="taskForm" class="card form" autocomplete="off" novalidate>
+        <label>العنوان
+          <input id="fTitle" type="text" maxlength="80" placeholder="مثلاً: ختمة القرآن / أذكار الصباح">
+        </label>
+        <div class="types" id="typeBox">
+          <label><input type="radio" name="ftype" value="series" checked><span>متسلسلة</span></label>
+          <label><input type="radio" name="ftype" value="daily"><span>يومية</span></label>
+          <label><input type="radio" name="ftype" value="once"><span>لمرة واحدة</span></label>
+        </div>
+        <div id="seriesFields" class="row">
+          <label>من رقم <input id="fStart" type="number" min="0" step="1" value="1"></label>
+          <label>إلى رقم <input id="fEnd" type="number" min="0" step="1" value="30"></label>
+          <label>الوحدة <input id="fUnit" type="text" list="units" value="جزء" maxlength="20"></label>
+          <datalist id="units">
+            <option value="جزء"></option><option value="حزب"></option><option value="صفحة"></option>
+            <option value="حلقة"></option><option value="فصل"></option><option value="باب"></option>
+          </datalist>
+        </div>
+        <div id="onceFields" class="row" hidden>
+          <label>تاريخ المهمة <input id="fDate" type="date"></label>
+        </div>
+        <div class="actions">
+          <button id="fSubmit" class="btn" type="submit">إضافة</button>
+          <button id="fCancel" class="btn ghost" type="button" hidden>إلغاء التعديل</button>
+        </div>
+      </form>
+      <div class="sec-head"><h2>خططنا ومهامنا</h2></div>
+      <div id="taskList"></div>
+    </section>
+
+    <section id="view-history" class="view">
+      <div class="sec-head"><h2>سجل الإنجازات</h2></div>
+      <p id="histSummary" class="cheer"></p>
+      <div id="histList"></div>
+    </section>
+  </main>
+</div>
+
+<!-- اختيار الشخص -->
+<div id="whoModal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="whoTitle">
+    <svg class="orn" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2.6c.4 3.4 2.4 5.4 5.8 5.8-3.4.4-5.4 2.4-5.8 5.8-.4-3.4-2.4-5.4-5.8-5.8 3.4-.4 5.4-2.4 5.8-5.8Z" fill="currentColor" opacity=".9"/>
+      <path d="M12 15.2c.25 2.1 1.5 3.35 3.6 3.6-2.1.25-3.35 1.5-3.6 3.6-.25-2.1-1.5-3.35-3.6-3.6 2.1-.25 3.35-1.5 3.6-3.6Z" fill="currentColor" opacity=".55"/>
+    </svg>
+    <h3 id="whoTitle">مين بيستخدم الجهاز ده؟</h3>
+    <p>الجهاز بيرتبط بشخص واحد، وكل واحد بيعلّم على إنجازه هو بس. التاني بيشوف حالة الأول لحظة بلحظة.</p>
+    <button class="btn wide who-btn" data-who="abdullah" type="button">أنا عبدالله</button>
+    <button class="btn ghost wide who-btn" data-who="fida" type="button">أنا فداء</button>
+    <p class="fine">لو الجهاز بيتنقل بينكم، الأفضل كل واحد يفتح من موبايله.</p>
+  </div>
+</div>
+
+<!-- الجهاز -->
+<div id="devModal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="devTitle">
+    <h3 id="devTitle">الجهاز ده</h3>
+    <p>الجهاز ده مربوط بشخص واحد، والعلامات بقت مربوطة بيه في قاعدة البيانات.</p>
+    <div id="devBody"></div>
+    <div class="holdwrap">
+      <button id="holdBtn" class="btn clay wide holdbtn" type="button">اضغط مطوّل ٣ ثوانٍ لفكّ الربط</button>
+      <div class="holdbar"><i id="holdFill"></i></div>
+    </div>
+    <p class="fine">فكّ الربط بيرجّع الجهاز من غير شخص، وبعدها تختار من جديد. التغيير بيبان في سجل الجهاز.</p>
+    <button class="btn ghost wide" data-close type="button">تمام</button>
+  </div>
+</div>
+
+<!-- تأكيد الحذف -->
+<div id="delModal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+    <h3 id="delTitle">حذف المهمة؟</h3>
+    <p id="delText"></p>
+    <button id="delYes" class="btn clay wide" type="button">احذف</button>
+    <button class="btn ghost wide" data-close type="button">إلغاء</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+// ============================================================
+//  الإعدادات — المكان الوحيد اللي محتاج تعدّل فيه
+// ============================================================
+// ROOM_ID: اسم الغرفة في قاعدة البيانات، وهو اللي بيحمي بياناتكم.
+//          خليه طويل وعشوائي (٣٠ حرف على الأقل) ومتقولهوش لحد.
+// firebase: من Firebase Console > Project settings > Your apps > Web app
+//          ولازم يكون فيه databaseURL (من Realtime Database).
+// لو القيم لسه PASTE_... الموقع هيشتغل في الوضع المحلي على الجهاز ده بس.
+window.APP_CONFIG = {
+  ROOM_ID: "r7a5afc92f027e664cd96749fb013dbf1",
+  firebase: {
+    apiKey: "AIzaSyCkNUTISioqRbqxtiVHiJe-0QSYmAZHd1w",
+    authDomain: "azkar-60123.firebaseapp.com",
+    databaseURL: "https://azkar-60123-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "azkar-60123",
+    storageBucket: "azkar-60123.firebasestorage.app",
+    messagingSenderId: "921860299158",
+    appId: "1:921860299158:web:32fdfa2d0e78cc09b025b7"
+  }
+};
+</script>
+<script>
+(() => {
+'use strict';
+
+/* ================= الثوابت ================= */
+const CFG = window.APP_CONFIG || {};
+const FB = CFG.firebase || {};
+const ROOM = String(CFG.ROOM_ID || '').trim();
+const USERS = { abdullah: { name: 'عبدالله' }, fida: { name: 'فداء' } };
+const UK = ['abdullah', 'fida'];
+// النقط: كل مهمة = ١٠ في اليوم، وأي خطوة زيادة في نفس المهمة = ٢ (بحد أقصى ٣ خطوات)،
+// وختم سلسلة كاملة = ٢٠ مرة واحدة. كده السلسلة الطويلة مش بتفرق في اللوحة.
+const SCORE = { base: 10, extra: 2, extraMax: 3, finish: 20 };
+const AR = '٠١٢٣٤٥٦٧٨٩';
+
+/* ================= أدوات ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ar = n => String(n).replace(/[0-9]/g, d => AR[+d]);
+const pad = n => String(n).padStart(2, '0');
+const dKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const addDays = (k, n) => { const [y, m, d] = k.split('-').map(Number); return dKey(new Date(y, m - 1, d + n)); };
+const fmtDay = (k, withYear) => {
+  const [y, m, d] = k.split('-').map(Number);
+  try {
+    return new Intl.DateTimeFormat('ar-EG', Object.assign(
+      { weekday: 'long', day: 'numeric', month: 'long' },
+      withYear ? { year: 'numeric' } : {}
+    )).format(new Date(y, m - 1, d, 12));
+  } catch (e) { return k; }
+};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
+const clone = v => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+
+/* ================= الإعدادات ================= */
+function configIssue() {
+  const blob = ROOM + (FB.apiKey || '') + (FB.databaseURL || '') + (FB.projectId || '');
+  if (!FB.apiKey || !FB.databaseURL || !FB.projectId) return 'بيانات Firebase ناقصة في أول الملف.';
+  if (/PASTE_|CHANGE-THIS/i.test(blob)) return 'إعداد Firebase لسه ناقص (القيم PASTE_... زي ما هي).';
+  if (ROOM.length < 12) return 'ROOM_ID قصير — خليه ٣٠ حرف عشوائي على الأقل.';
+  return '';
+}
+const CLOUD = !configIssue();
+
+/* ================= التخزين ================= */
+const RK = CLOUD ? ROOM.slice(0, 48) : 'local';
+const LS = {
+  data: 'mt3_data',
+  pending: 'mt3_pending_' + RK,
+  dev: 'mt3_dev',
+  mode: 'mt3_mode',
+  legacy: 'mt_data_local'
+};
+
+/* ================= الحالة ================= */
+let state = { tasks: {}, checks: {}, devices: {} };
+let pending = {};              // path -> { v, t }
+let me = null;
+let myUid = null;
+let mode = CLOUD ? 'starting' : 'local';   // starting | cloud | local | broken
+let connected = false;
+let gotSnapshot = false;
+let migrated = false;
+let bootCache = null;
+let fatal = '';
+let view = 'today';
+let editingId = null;
+let deletingId = null;
+let lastDay = dKey();
+let root = null;
+let flushing = false;
+let backoff = 1200;
+let retryTimer = null;
+
+/* ================= قراءة/كتابة المسارات ================= */
+function applyPath(obj, path, value) {
+  const parts = String(path).split('/');
+  let node = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    const p = parts[i];
+    if (typeof node[p] !== 'object' || node[p] === null) {
+      if (value === null) return;
+      node[p] = {};
+    }
+    node = node[p];
+  }
+  const last = parts[parts.length - 1];
+  if (value === null) delete node[last];
+  else node[last] = clone(value);
+}
+
+function saveCache() { lsSet(LS.data, JSON.stringify(state)); }
+function savePending() { lsSet(LS.pending, JSON.stringify(pending)); }
+
+function loadCache() {
+  try {
+    const v = JSON.parse(lsGet(LS.data) || 'null');
+    if (v && typeof v === 'object') {
+      state = { tasks: v.tasks || {}, checks: v.checks || {}, devices: v.devices || {} };
+    }
+  } catch (e) { /* ignore */ }
+}
+function loadPending() {
+  try {
+    const v = JSON.parse(lsGet(LS.pending) || 'null');
+    if (v && typeof v === 'object') pending = v;
+  } catch (e) { pending = {}; }
+}
+
+/* ================= نقطة الكتابة الوحيدة ================= */
+function commit(updates) {
+  for (const [p, v] of Object.entries(updates)) applyPath(state, p, v);
+  if (CLOUD) {
+    for (const [p, v] of Object.entries(updates)) pending[p] = { v: clone(v), t: Date.now() };
+    savePending();
+  }
+  saveCache();
+  render();
+  flush();
+}
+
+/* ================= المزامنة ================= */
+function scheduleRetry() {
+  if (!CLOUD || retryTimer) return;
+  retryTimer = setTimeout(() => { retryTimer = null; flush(); }, backoff);
+  backoff = Math.min(backoff * 2, 60000);
+}
+
+function flush() {
+  if (!CLOUD || mode !== 'cloud' || !root || !connected || flushing) return;
+  const batch = Object.assign({}, pending);
+  const keys = Object.keys(batch);
+  if (!keys.length) return;
+  flushing = true;
+  const payload = {};
+  for (const k of keys) payload[k] = batch[k].v;
+  root.update(payload).then(() => {
+    flushing = false;
+    for (const k of keys) if (pending[k] && pending[k].t === batch[k].t) delete pending[k];
+    savePending(); backoff = 1200; saveNote = '';
+    if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+    setStatus(); render();
+  }).catch(err => {
+    flushing = false;
+    fatal = '';
+    setStatus('save-failed', (err && (err.code || err.message)) || 'خطأ غير معروف');
+    scheduleRetry();
+  });
+}
+
+function applyPendingTo(target) {
+  for (const [p, e] of Object.entries(pending)) applyPath(target, p, e.v);
+}
+
+/* ================= الهوية والجهاز ================= */
+function currentDevice() { return myUid ? state.devices[myUid] || null : null; }
+
+function resolveMe() {
+  const dev = currentDevice();
+  if (dev && USERS[dev.who]) {
+    me = dev.who;
+    lsSet(LS.dev, JSON.stringify({ room: RK, uid: myUid, who: me }));
+  } else if (!pending['devices/' + myUid]) {
+    me = null;
+  }
+  paintIdentity();
+}
+
+function paintIdentity() {
+  $('#devWho').textContent = me ? USERS[me].name : 'غير مربوط';
+  $('#devBtn').setAttribute('aria-label', me ? 'الجهاز مربوط بـ ' + USERS[me].name : 'الجهاز مش مربوط');
+}
+
+function claimDevice(who, prevWho) {
+  if (!USERS[who]) return;
+  const rec = { who: who, at: Date.now() };
+  if (prevWho && prevWho !== who) rec.prev = prevWho;
+  me = who;
+  lsSet(LS.dev, JSON.stringify({ room: RK, uid: myUid, who: who }));
+  commit({ ['devices/' + myUid]: rec });
+  toast('الجهاز بقى لـ ' + USERS[who].name + ' 🤍');
+}
+
+function unbindDevice() {
+  const dev = currentDevice();
+  me = null;
+  commit({ ['devices/' + myUid]: null });
+  paintIdentity();
+  render();
+  if (dev) toast('اتفكّ ربط الجهاز');
+  openWho();
+}
+
+/* ================= تشغيل Firebase ================= */
+function startCloud() {
+  if (!window.firebase || !firebase.auth || !firebase.database) {
+    return failCloud('مكتبة Firebase مش اتحمّلت — اتأكد من الإنترنت وحاول تحدّث الصفحة.');
+  }
+  try { firebase.initializeApp(FB); }
+  catch (e) { if (!/already/.test(String(e && e.message))) return failCloud('إعدادات Firebase فيها غلط: ' + (e.message || e)); }
+
+  const auth = firebase.auth();
+  auth.onAuthStateChanged(user => {
+    if (!user) {
+      auth.signInAnonymously().catch(err => {
+        const code = (err && err.code) || '';
+        if (/operation-not-allowed/.test(code)) {
+          failCloud('الدخول المجهول مقفول. افتح Firebase Console > Authentication > Sign-in method وفعّل Anonymous.');
+        } else if (/api-key|invalid-api-key/.test(code)) {
+          failCloud('apiKey غلط في الإعدادات (' + code + ').');
+        } else {
+          failCloud('تعذّر الدخول لـ Firebase (' + (code || err.message) + ').');
+        }
+      });
+      return;
+    }
+    myUid = user.uid;
+    const db = firebase.database();
+    mode = 'cloud';
+    fatal = '';
+
+    db.ref('.info/connected').on('value', s => {
+      connected = !!s.val();
+      setStatus();
+      if (connected) { backoff = 1200; flush(); }
+    });
+
+    root = db.ref('rooms/' + ROOM);
+    root.on('value', snap => {
+      const v = snap.val() || {};
+      const next = { tasks: v.tasks || {}, checks: v.checks || {}, devices: v.devices || {} };
+      state = next;
+      applyPendingTo(state);
+      gotSnapshot = true;
+      saveCache();
+      migrateLegacyLocal(v);
+      resolveMe();
+      render();
+      setStatus();
+      flush();
+      if (!me) openWho();
+    }, err => {
+      const code = (err && (err.code || err.message)) || 'خطأ';
+      failCloud('السيرفر رفض القراءة (' + code + '). راجع قواعد الأمان (Rules) وdatabaseURL.');
+    });
+  });
+}
+
+// لو كان بدأ يستخدم النسخة القديمة محلياً قبل ما يظبط Firebase، منضيّعش شغله
+function migrateLegacyLocal(remote) {
+  if (migrated) return;
+  migrated = true;
+  if (Object.keys(remote.tasks || {}).length || Object.keys(remote.checks || {}).length) return;
+  let old = (bootCache && Object.keys(bootCache.tasks || {}).length) ? bootCache : null;
+  if (!old) { try { old = JSON.parse(lsGet(LS.legacy) || 'null'); } catch (e) { old = null; } }
+  if (!old || !Object.keys(old.tasks || {}).length) return;
+  const upd = {};
+  for (const [id, t] of Object.entries(old.tasks || {})) upd['tasks/' + id] = t;
+  for (const [k, c] of Object.entries(old.checks || {})) {
+    if (!c) continue;
+    for (const who of UK) if (c[who] && c[who].d) upd['checks/' + k + '/' + who] = c[who];
+  }
+  commit(upd);
+}
+
+function failCloud(msg) {
+  mode = 'local';
+  fatal = msg;
+  connected = false;
+  try { if (root) root.off(); } catch (e) { /* ignore */ }
+  setStatus();
+  render();
+  if (!me) openWho();
+}
+/* ================= منطق المهام ================= */
+const chk = (key, u) => { const c = state.checks[key]; return (c && c[u]) ? c[u] : null; };
+function bothDate(key) {
+  const a = chk(key, 'abdullah'), f = chk(key, 'fida');
+  if (!a || !f || !a.d || !f.d) return null;
+  return a.d > f.d ? a.d : f.d;
+}
+const sortedTasks = () => Object.values(state.tasks).filter(Boolean).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+
+// الخطوة المتسلسلة بتتحسب من العلامات نفسها، مفيش عدّاد مخزّن — فمستحيل تتكرر أو تتخطى
+function seriesInfo(t, today) {
+  const total = Math.max(1, t.end - t.start + 1);
+  let step = t.start, done = 0, last = null;
+  while (step <= t.end) {
+    const bd = bothDate('s_' + t.id + '_' + step);
+    if (!bd) break;
+    done++; last = { step: step, date: bd }; step++;
+  }
+  if (last && last.date >= today) return { step: last.step, done: done, total: total, finished: false, doneToday: true };
+  if (step > t.end) return { step: t.end, done: done, total: total, finished: true, doneToday: false };
+  return { step: step, done: done, total: total, finished: false, doneToday: false };
+}
+
+function todayItems(today) {
+  const items = [];
+  for (const t of sortedTasks()) {
+    if (t.type === 'daily') {
+      if ((t.created || today) > today) continue;
+      items.push({ key: 'd_' + t.id + '_' + today, label: t.title, tag: 'يومية' });
+    } else if (t.type === 'once') {
+      const key = 'o_' + t.id, bd = bothDate(key), date = t.date || t.created || today;
+      if (date > today) continue;
+      if (bd && bd < today) continue;
+      items.push({ key: key, label: t.title, tag: date < today ? 'متأخرة' : 'لمرة واحدة', late: date < today });
+    } else if (t.type === 'series') {
+      const s = seriesInfo(t, today);
+      if (s.finished) continue;
+      const stepNo = s.doneToday ? s.done : s.done + 1;
+      items.push({
+        key: 's_' + t.id + '_' + s.step,
+        label: t.title + ' — ' + t.unit + ' ' + ar(s.step),
+        tag: 'خطوة ' + ar(stepNo) + ' من ' + ar(s.total)
+      });
+    }
+  }
+  return items;
+}
+
+/* ================= النقط ================= */
+function score(u, today) {
+  const wk = addDays(today, -6);
+  const groups = Object.create(null);
+  const days = new Set();
+  for (const [key, c] of Object.entries(state.checks)) {
+    const r = c && c[u];
+    if (!r || !r.d) continue;
+    days.add(r.d);
+    const parts = key.split('_');
+    const id = parts[1] || '';
+    const g = id + '|' + r.d;
+    groups[g] = (groups[g] || 0) + 1;
+  }
+  let total = 0, week = 0;
+  for (const g in groups) {
+    const day = g.slice(g.indexOf('|') + 1);
+    const pts = SCORE.base + SCORE.extra * Math.min(groups[g] - 1, SCORE.extraMax);
+    total += pts;
+    if (day >= wk) week += pts;
+  }
+  for (const t of sortedTasks()) {
+    if (t.type !== 'series') continue;
+    const n = t.end - t.start + 1;
+    if (n < 1 || n > 5000) continue;
+    let cnt = 0, lastD = '';
+    for (let s = t.start; s <= t.end; s++) {
+      const r = chk('s_' + t.id + '_' + s, u);
+      if (r && r.d) { cnt++; if (r.d > lastD) lastD = r.d; }
+    }
+    if (cnt === n && lastD) {
+      total += SCORE.finish;
+      if (lastD >= wk) week += SCORE.finish;
+    }
+  }
+  let streak = 0, d = days.has(today) ? today : addDays(today, -1);
+  while (days.has(d)) { streak++; d = addDays(d, -1); }
+  return { total: total, week: week, streak: streak };
+}
+
+/* ================= الشريط العلوي ================= */
+let saveNote = '';
+function setStatus(extra, detail) {
+  const pill = $('#status'), txt = $('#statusText'), ban = $('#banner');
+  const n = Object.keys(pending).length;
+  let kind = 'online', label = 'متزامن', msg = '', cls = '';
+  if (extra === 'save-failed') { saveNote = detail || ''; }
+
+  if (!CLOUD) {
+    kind = 'local'; label = 'وضع محلي';
+    msg = 'وضع محلي — البيانات على الجهاز ده بس. ' + configIssue();
+    cls = 'calm';
+  } else if (mode === 'local' || mode === 'broken') {
+    kind = 'bad'; label = 'واقف';
+    msg = fatal || 'مش قادرين نوصل للسيرفر.';
+    cls = 'bad';
+  } else if (mode === 'starting' || !myUid) {
+    kind = 'warn'; label = 'بيتصل…';
+  } else if (!connected) {
+    kind = 'warn'; label = 'مفيش اتصال';
+    msg = n ? ('مفيش اتصال — ' + ar(n) + ' تغيير محفوظ هنا وهيتزامن أول ما النت يرجع.') : 'مفيش اتصال حالياً، وهنزامن أول ما يرجع.';
+    cls = '';
+  } else if (n) {
+    kind = 'warn'; label = 'مش متزامن';
+    msg = ar(n) + ' تغيير لسه متزامنش مع السيرفر' + (saveNote ? ' — ' + saveNote : '') + '.';
+    cls = '';
+  }
+
+  pill.className = 'pill ' + kind;
+  txt.textContent = label;
+  if (!msg) { ban.hidden = true; ban.innerHTML = ''; }
+  else {
+    ban.className = 'banner ' + cls;
+    ban.hidden = false;
+    ban.innerHTML = '<span>' + esc(msg) + '</span>' +
+      ((kind === 'warn' || kind === 'bad') && CLOUD ? '<button type="button" data-retry>حاول تاني</button>' : '');
+  }
+}
+
+/* ================= العرض ================= */
+function render() {
+  lastDay = dKey();
+  paintIdentity();
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+  $$('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  if (view === 'today') renderToday();
+  else if (view === 'manage') renderManage();
+  else renderHistory();
+  $('#scoreNote').textContent = 'كل مهمة = ' + ar(SCORE.base) + ' نقطة في اليوم، وأي خطوة زيادة +' +
+    ar(SCORE.extra) + ' (بحد أقصى ' + ar(SCORE.extraMax) + ')، وختم سلسلة كاملة +' + ar(SCORE.finish) +
+    ' مرة واحدة — فالسلسلة الطويلة مش بتحسم اللوحة.';
+  setStatus();
+}
+
+const ICO = {
+  streak: '<svg class="i-streak" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4c.5 3.3-1.6 4.7-2.8 6.2A6.8 6.8 0 0 0 7.2 13a4.8 4.8 0 0 0 9.6 0c0-2-1-3.7-2.2-5.2C13.4 6.3 12.6 4.3 12 2.4Z" fill="currentColor"/></svg>',
+  week: '<svg class="i-week" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.3l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8Z" fill="currentColor"/></svg>',
+  total: '<svg class="i-total" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.6" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>'
+};
+
+function playerCard(u, s, items, lead) {
+  const done = s.done || 0;
+  const pct = items.length ? Math.round(done / items.length * 100) : 0;
+  const isMe = u === me;
+  return '<div class="player' + (isMe ? ' me' : '') + '">' +
+    '<div class="pname">' + USERS[u].name +
+      (isMe ? '<span class="you">أنت</span>' : '') +
+      (lead === u ? '<span class="lead">الأسبق اليوم</span>' : '') +
+    '</div>' +
+    '<div class="pcount"><b>' + ar(done) + '</b><span>من ' + ar(items.length) + '</span></div>' +
+    '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="pstats">' +
+      '<span class="ps">' + ICO.streak + '<em>يوم متتالي</em><b>' + ar(s.streak) + '</b></span>' +
+      '<span class="ps">' + ICO.week + '<em>نقط الأسبوع</em><b>' + ar(s.week) + '</b></span>' +
+      '<span class="ps">' + ICO.total + '<em>الإجمالي</em><b>' + ar(s.total) + '</b></span>' +
+    '</div></div>';
+}
+
+function chkBtn(key, u) {
+  const on = !!chk(key, u), mine = u === me;
+  return '<button type="button" class="chk' + (on ? ' on' : '') + (mine ? ' mine' : '') + '"' +
+    ' data-key="' + esc(key) + '" data-user="' + u + '"' +
+    (mine ? '' : ' disabled aria-disabled="true" title="ده مش جهازك"') + '>' +
+    '<span class="box">' + (on ? '✓' : '') + '</span><span>' + USERS[u].name + '</span></button>';
+}
+
+function renderToday() {
+  const today = dKey();
+  const items = todayItems(today);
+  const st = {};
+  UK.forEach(u => { st[u] = score(u, today); st[u].done = items.filter(i => chk(i.key, u)).length; });
+  $('#todayDate').textContent = fmtDay(today);
+
+  let lead = null;
+  const dA = st.abdullah.done, dF = st.fida.done;
+  if (items.length && dA !== dF) lead = dA > dF ? 'abdullah' : 'fida';
+
+  $('#board').innerHTML = UK.map(u => playerCard(u, st[u], items, lead)).join('');
+
+  const cheer = $('#cheer');
+  cheer.textContent = cheerText(items, st);
+  cheer.className = 'cheer' + (items.length ? '' : ' empty');
+
+  $('#todayList').innerHTML = items.length ? items.map(i => {
+    const both = chk(i.key, 'abdullah') && chk(i.key, 'fida');
+    return '<li class="task' + (both ? ' both' : '') + '">' +
+      '<div class="tinfo"><span class="ttitle">' + esc(i.label) + '</span>' +
+      '<span class="ttag' + (both ? ' done' : (i.late ? ' late' : '')) + '">' + esc(both ? 'خلصناها سوا' : i.tag) + '</span></div>' +
+      '<div class="checks">' + UK.map(u => chkBtn(i.key, u)).join('') + '</div></li>';
+  }).join('') : '<li class="empty">مفيش مهام لليوم — ضيفوا مهامكم من «الخطط والمهام» 🌱</li>';
+}
+
+function cheerText(items, st) {
+  const n = items.length;
+  if (!me) return 'اختار مين إنت من فوق عشان تبدأ.';
+  if (!n) return 'مفيش مهام لليوم — ضيفوا مهامكم من صفحة «الخطط والمهام» 🌱';
+  const o = me === 'abdullah' ? 'fida' : 'abdullah';
+  const on = USERS[o].name;
+  const f = me === 'fida';
+  const md = st[me].done, od = st[o].done;
+  if (md === n && od === n) return 'ما شاء الله تبارك الله! خلّصتوا كل مهام النهارده سوا 🌟 تقبّل الله منكما';
+  if (md === n) return 'ما شاء الله! ' + (f ? 'خلّصتي' : 'خلّصت') + ' كل مهامك — شجّع' + (f ? 'ي' : '') + ' ' + on + ' وخلّيكم سوا 💚';
+  if (od === n) return on + ' ' + (o === 'fida' ? 'خلّصت كل مهامها' : 'خلّص كل مهامه') + ' — لسه ' + ar(n - md) + ' ' + (f ? 'ليكي' : 'ليك') + '، يلا بهمة 💪';
+  if (md > od) return (f ? 'إنتِ متقدّمة' : 'إنت متقدّم') + ' على ' + on + ' بـ ' + ar(md - od) + ' — كمّل' + (f ? 'ي' : '') + ' بارك الله فيك ✨';
+  if (od > md) return on + ' ' + (o === 'fida' ? 'سبقتك' : 'سبقك') + ' بـ ' + ar(od - md) + ' — لسه الفرصة قدامك 😉';
+  return md > 0 ? 'متعادلين ومكمّلين سوا… تنافس حلو في الخير 🤍' : 'يلا نبدأ بسم الله 🌙';
+}
+
+function renderManage() {
+  const today = dKey();
+  const tasks = sortedTasks();
+  $('#taskList').innerHTML = tasks.length ? tasks.map(t => {
+    let tag = '', sub = '', bar = '';
+    if (t.type === 'series') {
+      const s = seriesInfo(t, today);
+      const pct = Math.round(s.done / s.total * 100);
+      tag = 'متسلسلة';
+      sub = s.done === s.total
+        ? 'اكتملت 🎉 (' + ar(s.total) + ' ' + esc(t.unit) + ')'
+        : (s.doneToday
+            ? 'خلّصنا ' + esc(t.unit) + ' ' + ar(s.step) + ' النهارده، والجاي بكرة بإذن الله'
+            : 'واصلين عند ' + esc(t.unit) + ' ' + ar(s.step) + ' من ' + ar(t.end)) +
+          ' — اتنجز ' + ar(s.done) + ' من ' + ar(s.total);
+      bar = '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+    } else if (t.type === 'daily') {
+      tag = 'يومية';
+      sub = 'بتظهر كل يوم، والعلامات بتتصفّر مع اليوم الجديد';
+    } else {
+      tag = 'لمرة واحدة';
+      const bd = bothDate('o_' + t.id);
+      sub = 'التاريخ: ' + fmtDay(t.date || t.created || today, true) + (bd ? ' — اتنجزت ✅' : '');
+    }
+    return '<div class="card tcard"><div class="head">' +
+      '<div><span class="name">' + esc(t.title) + '</span> <span class="ttag">' + tag + '</span></div>' +
+      '<div class="tools">' +
+        '<button class="btn sm ghost" data-edit="' + esc(t.id) + '" type="button">تعديل</button>' +
+        '<button class="btn sm clay" data-del="' + esc(t.id) + '" type="button">حذف</button>' +
+      '</div></div><div class="sub">' + sub + '</div>' + bar + '</div>';
+  }).join('') : '<p class="empty">لسه مفيش مهام — ضيفوا أول مهمة من فوق 🌱</p>';
+}
+
+function renderHistory() {
+  const groups = {}, cnt = { both: 0, abdullah: 0, fida: 0 };
+  for (const [key, c] of Object.entries(state.checks)) {
+    if (!c) continue;
+    const parts = key.split('_');
+    const t = state.tasks[parts[1]];
+    if (!t) continue;
+    const a = c.abdullah, f = c.fida;
+    if (!a && !f) continue;
+    const date = [a && a.d, f && f.d].filter(Boolean).sort().pop();
+    if (!date) continue;
+    const ts = Math.max(a ? (a.ts || 0) : 0, f ? (f.ts || 0) : 0);
+    const label = parts[0] === 's' ? t.title + ' — ' + t.unit + ' ' + ar(parts[2]) : t.title;
+    if (a) cnt.abdullah++;
+    if (f) cnt.fida++;
+    if (a && f) cnt.both++;
+    (groups[date] = groups[date] || []).push({ label: label, a: a, f: f, ts: ts });
+  }
+  $('#histSummary').textContent = 'أنجزتوا سوا ' + ar(cnt.both) + ' • عبدالله ' + ar(cnt.abdullah) +
+    ' علامة • فداء ' + ar(cnt.fida) + ' علامة';
+  const dates = Object.keys(groups).sort().reverse();
+  $('#histList').innerHTML = dates.length ? dates.map(d => {
+    const rows = groups[d].sort((x, y) => y.ts - x.ts);
+    const both = rows.filter(r => r.a && r.f).length;
+    return '<div class="hgroup"><h3>' + fmtDay(d, true) +
+      '<span class="d">' + ar(rows.length) + ' علامة' + (both ? ' • ' + ar(both) + ' سوا' : '') + '</span></h3>' +
+      rows.map(e => '<div class="hitem"><span class="lbl">' + esc(e.label) + '</span>' +
+        '<span class="marks">' + UK.map(u => {
+          const on = u === 'abdullah' ? e.a : e.f;
+          return '<span class="' + (on ? 'on' : '') + '">' + (on ? '✓' : '—') + ' ' + USERS[u].name + '</span>';
+        }).join('') + '</span></div>').join('') + '</div>';
+  }).join('') : '<p class="empty">الإنجازات هتظهر هنا أول ما تبدأوا 🌙</p>';
+}
+/* ================= الإجراءات ================= */
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 3600);
+}
+
+function toggle(key, u) {
+  if (!me || u !== me) { toast('ده مش جهازك — كل واحد بيعلّم من موبايله'); return; }
+  const today = dKey();
+  if (key.indexOf('d_') === 0 && key.slice(-10) !== today) { render(); return; }
+  const on = !chk(key, u);
+  const before = score(me, today).week;
+  commit({ ['checks/' + key + '/' + u]: on ? { d: today, ts: Date.now() } : null });
+  const gain = Math.max(0, score(me, today).week - before);
+  toast(on ? ('تسلم — +' + ar(gain) + ' نقطة 🤍') : 'اتشالت العلامة');
+}
+
+function showTypeFields() {
+  const r = $('input[name=ftype]:checked');
+  const type = r ? r.value : 'series';
+  $('#seriesFields').hidden = type !== 'series';
+  $('#onceFields').hidden = type !== 'once';
+}
+
+function resetForm() {
+  editingId = null;
+  $('#taskForm').reset();
+  $('#fDate').value = dKey();
+  $('#fStart').value = 1;
+  $('#fEnd').value = 30;
+  $('#fUnit').value = 'جزء';
+  $$('input[name=ftype]').forEach(r => { r.disabled = false; });
+  $('#formTitle').textContent = 'إضافة مهمة جديدة';
+  $('#fSubmit').textContent = 'إضافة';
+  $('#fCancel').hidden = true;
+  showTypeFields();
+}
+
+function readForm() {
+  const title = $('#fTitle').value.trim();
+  const r = $('input[name=ftype]:checked');
+  const type = r ? r.value : 'series';
+  if (!title) return { err: 'اكتب عنوان المهمة الأول' };
+  const data = { title: title.slice(0, 80), type: type };
+  if (type === 'series') {
+    const start = parseInt($('#fStart').value, 10);
+    const end = parseInt($('#fEnd').value, 10);
+    const unit = ($('#fUnit').value || '').trim() || 'خطوة';
+    if (!Number.isInteger(start) || !Number.isInteger(end)) return { err: 'اكتب رقم البداية والنهاية' };
+    if (start < 0 || end < start) return { err: 'النهاية لازم تكون أكبر من أو تساوي البداية' };
+    if (end - start > 5000) return { err: 'المدى كبير جداً (الحد الأقصى ٥٠٠٠ خطوة)' };
+    data.start = start; data.end = end; data.unit = unit.slice(0, 20);
+  } else if (type === 'once') {
+    data.date = $('#fDate').value || dKey();
+  }
+  return { data: data };
+}
+
+function saveTask(e) {
+  e.preventDefault();
+  if (!me) { toast('اختار مين إنت الأول'); openWho(); return; }
+  const r = readForm();
+  if (r.err) { toast(r.err); return; }
+  if (editingId) {
+    const old = state.tasks[editingId];
+    if (!old) { resetForm(); return; }
+    const merged = Object.assign({}, old, r.data);
+    merged.type = old.type;
+    merged.id = editingId;
+    commit({ ['tasks/' + editingId]: merged });
+    toast('اتعدّلت المهمة ✔');
+  } else {
+    const id = uid();
+    commit({ ['tasks/' + id]: Object.assign({ id: id }, r.data, { created: dKey(), ts: Date.now() }) });
+    toast('اتضافت المهمة ✔');
+  }
+  resetForm();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function editTask(id) {
+  const t = state.tasks[id];
+  if (!t) return;
+  editingId = id;
+  $('#fTitle').value = t.title;
+  $$('input[name=ftype]').forEach(r => { r.checked = r.value === t.type; r.disabled = true; });
+  if (t.type === 'series') { $('#fStart').value = t.start; $('#fEnd').value = t.end; $('#fUnit').value = t.unit; }
+  if (t.type === 'once') $('#fDate').value = t.date || t.created;
+  $('#formTitle').textContent = 'تعديل المهمة';
+  $('#fSubmit').textContent = 'حفظ التعديل';
+  $('#fCancel').hidden = false;
+  showTypeFields();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function askDelete(id) {
+  const t = state.tasks[id];
+  if (!t) return;
+  deletingId = id;
+  $('#delText').textContent = '«' + t.title + '» هتتمسح معاها كل علاماتها في السجل. مش هيبقى فيه رجوع.';
+  $('#delModal').hidden = false;
+}
+
+function doDelete() {
+  const id = deletingId;
+  deletingId = null;
+  $('#delModal').hidden = true;
+  const t = state.tasks[id];
+  if (!t) return;
+  const upd = {};
+  upd['tasks/' + id] = null;
+  for (const k of Object.keys(state.checks)) if (k.split('_')[1] === id) { upd['checks/' + k] = null; }
+  commit(upd);
+  if (editingId === id) resetForm();
+  toast('اتمسحت المهمة');
+}
+
+/* ================= المودالات ================= */
+function openWho() {
+  $('#whoModal').hidden = false;
+}
+function openDev() {
+  const dev = currentDevice();
+  const body = $('#devBody');
+  if (!dev) {
+    body.innerHTML = '<div class="devline"><span>الحالة</span><b>مش مربوط</b></div>';
+  } else {
+    const since = dev.at ? fmtDay(dKey(new Date(dev.at)), true) : '';
+    body.innerHTML = '<div class="devline"><span>مربوط بـ</span><b>' + USERS[dev.who].name + '</b></div>' +
+      (since ? '<div class="devline"><span>من</span><b>' + esc(since) + '</b></div>' : '') +
+      (dev.prev && USERS[dev.prev] ? '<div class="devline"><span>كان قبل كده</span><b>' + USERS[dev.prev].name + '</b></div>' : '');
+  }
+  const cnt = { abdullah: 0, fida: 0 };
+  for (const d of Object.values(state.devices)) if (d && USERS[d.who]) cnt[d.who]++;
+  body.innerHTML += '<div class="devcounts"><span>أجهزة عبدالله: ' + ar(cnt.abdullah) + '</span>' +
+    '<span>أجهزة فداء: ' + ar(cnt.fida) + '</span></div>';
+  $('#devModal').hidden = false;
+}
+
+let holdTimer = null, holdStart = 0, holding = false;
+function holdTick() {
+  if (!holding) return;
+  const p = Math.min(1, (Date.now() - holdStart) / 3000);
+  $('#holdFill').style.width = (p * 100) + '%';
+  if (p >= 1) { stopHold(true); return; }
+  holdTimer = setTimeout(holdTick, 60);
+}
+function startHold(e) {
+  if (e && e.cancelable) e.preventDefault();
+  if (!myUid) { toast('لسه بيتصل… استنى لحظة'); return; }
+  holding = true;
+  holdStart = Date.now();
+  $('#holdBtn').classList.add('holding');
+  holdTick();
+}
+function stopHold(done) {
+  holding = false;
+  clearTimeout(holdTimer);
+  $('#holdFill').style.width = '0%';
+  $('#holdBtn').classList.remove('holding');
+  if (done) {
+    $('#devModal').hidden = true;
+    unbindDevice();
+  }
+}
+
+/* ================= الربط ================= */
+function bind() {
+  $$('#tabs button').forEach(b => b.addEventListener('click', () => { view = b.dataset.view; render(); }));
+
+  $('#todayList').addEventListener('click', e => {
+    const b = e.target.closest('.chk');
+    if (b && !b.disabled) toggle(b.dataset.key, b.dataset.user);
+  });
+
+  $('#taskList').addEventListener('click', e => {
+    const ed = e.target.closest('[data-edit]'), de = e.target.closest('[data-del]');
+    if (ed) editTask(ed.dataset.edit);
+    else if (de) askDelete(de.dataset.del);
+  });
+
+  $('#taskForm').addEventListener('submit', saveTask);
+  $('#fCancel').addEventListener('click', resetForm);
+  $$('input[name=ftype]').forEach(r => r.addEventListener('change', showTypeFields));
+
+  $$('#whoModal [data-who]').forEach(b => b.addEventListener('click', () => {
+    const who = b.dataset.who;
+    const dev = currentDevice();
+    $('#whoModal').hidden = true;
+    claimDevice(who, dev ? dev.who : null);
+  }));
+
+  $('#devBtn').addEventListener('click', openDev);
+  $('#holdBtn').addEventListener('pointerdown', startHold);
+  $('#holdBtn').addEventListener('pointerup', () => stopHold(false));
+  $('#holdBtn').addEventListener('pointerleave', () => stopHold(false));
+  $('#holdBtn').addEventListener('pointercancel', () => stopHold(false));
+  $('#holdBtn').addEventListener('contextmenu', e => e.preventDefault());
+
+  $('#delYes').addEventListener('click', doDelete);
+  $$('[data-close]').forEach(b => b.addEventListener('click', () => {
+    b.closest('.modal').hidden = true;
+    deletingId = null;
+  }));
+  $$('.modal').forEach(m => m.addEventListener('click', e => {
+    if (e.target === m && m.id !== 'whoModal') { m.hidden = true; deletingId = null; }
+  }));
+
+  $('#banner').addEventListener('click', e => {
+    if (!e.target.closest('[data-retry]')) return;
+    saveNote = '';
+    if (mode === 'local' || mode === 'broken') {
+      mode = CLOUD ? 'starting' : 'local';
+      fatal = '';
+      setStatus();
+      if (CLOUD) startCloud();
+    } else {
+      backoff = 1200;
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+      setStatus();
+      flush();
+    }
+  });
+
+  window.addEventListener('online', () => { setStatus(); flush(); });
+  window.addEventListener('offline', () => { connected = false; setStatus(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      if (dKey() !== lastDay) render();
+      else { setStatus(); flush(); }
+    }
+  });
+  setInterval(() => { if (dKey() !== lastDay) render(); }, 30000);
+  window.addEventListener('storage', e => {
+    if (e.key === LS.data && mode !== 'cloud') { loadCache(); render(); }
+  });
+}
+
+/* ================= التشغيل ================= */
+function init() {
+  loadCache();
+  loadPending();
+  bootCache = clone(state);
+  lsSet(LS.mode, CLOUD ? 'cloud' : 'local');
+  bind();
+  resetForm();
+
+  if (!CLOUD) {
+    myUid = lsGet(LS.dev + '_uid');
+    if (!myUid) { myUid = 'dev-' + uid(); lsSet(LS.dev + '_uid', myUid); }
+    mode = 'local';
+    if (pending && Object.keys(pending).length) { pending = {}; savePending(); }
+    // ربط محلي محفوظ من قبل
+    if (!state.devices[myUid]) {
+      try {
+        const d = JSON.parse(lsGet(LS.dev) || 'null');
+        if (d && d.room === RK && d.who && USERS[d.who] && d.uid === myUid) {
+          state.devices[myUid] = { who: d.who, at: Date.now() };
+        }
+      } catch (e) { /* ignore */ }
+    }
+    resolveMe();
+    render();
+    if (!me) openWho();
+    return;
+  }
+
+  render();
+  startCloud();
+}
+
+init();
+})();
+</script>
+</body>
+</html>
