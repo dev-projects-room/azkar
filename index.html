@@ -609,6 +609,8 @@ function unbindDevice() {
 
 /* ================= تشغيل Firebase ================= */
 function startCloud() {
+  graceUntil = Date.now() + 6000;
+  setTimeout(function(){ if (!connected) setStatus(); }, 6100);
   if (!window.firebase || !firebase.auth || !firebase.database) {
     return failCloud('مكتبة Firebase مش اتحمّلت — اتأكد من الإنترنت وحاول تحدّث الصفحة.');
   }
@@ -778,6 +780,7 @@ function score(u, today) {
 
 /* ================= الشريط العلوي ================= */
 let saveNote = '';
+let graceUntil = 0;
 function setStatus(extra, detail) {
   const pill = $('#status'), txt = $('#statusText'), ban = $('#banner');
   const n = Object.keys(pending).length;
@@ -794,10 +797,12 @@ function setStatus(extra, detail) {
     cls = 'bad';
   } else if (mode === 'starting' || !myUid) {
     kind = 'warn'; label = 'بيتصل…';
-  } else if (!connected) {
+  } else if (!connected && Date.now() >= graceUntil) {
     kind = 'warn'; label = 'مفيش اتصال';
     msg = n ? ('مفيش اتصال — ' + ar(n) + ' تغيير محفوظ هنا وهيتزامن أول ما النت يرجع.') : 'مفيش اتصال حالياً، وهنزامن أول ما يرجع.';
     cls = '';
+  } else if (!connected) {
+    kind = 'warn'; label = 'بيتصل…';
   } else if (n) {
     kind = 'warn'; label = 'مش متزامن';
     msg = ar(n) + ' تغيير لسه متزامنش مع السيرفر' + (saveNote ? ' — ' + saveNote : '') + '.';
